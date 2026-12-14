@@ -4,28 +4,36 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
-        "php": ">=7.2.5",
+        "php": "^8.2",
         "ext-ctype": "*",
+        "ext-curl": "*",
         "ext-iconv": "*",
-        "retailcrm/api-client-php": "^6.4",
-        "symfony/console": "5.4.*",
-        "symfony/dotenv": "5.4.*",
-        "symfony/flex": "^1.17|^2",
-        "symfony/framework-bundle": "5.4.*",
-        "symfony/runtime": "5.4.*",
-        "symfony/yaml": "5.4.*"
+        "nyholm/psr7": "^1.8",
+        "php-http/curl-client": "^2.2",
+        "retailcrm/api-client-php": "^6.15",
+        "symfony/console": "6.4.*",
+        "symfony/dotenv": "6.4.*",
+        "symfony/flex": "^2.4",
+        "symfony/framework-bundle": "6.4.*",
+        "symfony/monolog-bundle": "^3.0",
+        "symfony/runtime": "6.4.*",
+        "symfony/yaml": "6.4.*"
     },
     "config": {
         "allow-plugins": {
-            "composer/package-versions-deprecated": true,
+            "civicrm/composer-compile-plugin": true,
             "symfony/flex": true,
-            "symfony/runtime": true
+            "symfony/runtime": true,
+            "php-http/discovery": false
         },
         "optimize-autoloader": true,
         "preferred-install": {
             "*": "dist"
         },
-        "sort-packages": true
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2.0"
+        }
     },
     "autoload": {
         "psr-4": {
@@ -39,8 +47,7 @@
     },
     "replace": {
         "symfony/polyfill-ctype": "*",
-        "symfony/polyfill-iconv": "*",
-        "symfony/polyfill-php72": "*"
+        "symfony/polyfill-iconv": "*"
     },
     "scripts": {
         "auto-scripts": {
@@ -58,9 +65,13 @@
         "symfony/symfony": "*"
     },
     "extra": {
+        "compile-mode": "whitelist",
         "symfony": {
             "allow-contrib": false,
-            "require": "5.4.*"
-        }
+            "require": "6.4.*"
+        },
+        "compile-whitelist": [
+            "retailcrm/api-client-php"
+        ]
     }
 }

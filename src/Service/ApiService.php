@@ -2,34 +2,36 @@
 
 namespace App\Service;
 
+use RetailCrm\Api\Client;
 use RetailCrm\Api\Factory\SimpleClientFactory;
+use RetailCrm\Api\Model\Entity\Orders\Order;
 use RetailCrm\Api\Model\Filter\Orders\OrderFilter;
 use RetailCrm\Api\Model\Request\Orders\OrdersEditRequest;
 use RetailCrm\Api\Model\Request\Orders\OrdersRequest;
+use RetailCrm\Api\Model\Response\Orders\OrdersCreateResponse;
 
 class ApiService
 {
-    private $client;
+    private Client $client;
 
-    public function __construct($apiUrl, $apiKey)
+    public function __construct(string $apiUrl, string $apiKey)
     {
         $this->client = SimpleClientFactory::createClient($apiUrl, $apiKey);
     }
 
-    public function getOrderById($id)
+    public function getOrderById($id): ?Order
     {
         $request = new OrdersRequest();
         $filter = new OrderFilter();
-        $filter->ids = [
-            $id
-        ];
+        $filter->ids = [$id];
         $request->filter = $filter;
-        $order = $this->client->orders->list($request);
+        $response = $this->client->orders->list($request);
+        $orders = $response->orders ?? [];
 
-        return array_shift($order->orders);
+        return array_shift($orders);
     }
 
-    public function setDimensions($order, $dimensionsArray)
+    public function setDimensions(Order $order, array $dimensionsArray): OrdersCreateResponse
     {
         $request = new OrdersEditRequest();
         $request->by = 'id';
@@ -40,7 +42,7 @@ class ApiService
         $order->height = $dimensionsArray[2];
 
         $request->order = $order;
-        $response = $this->client->orders->edit($order->id, $request);
-        return $response;
+
+        return $this->client->orders->edit($order->id, $request);
     }
 }

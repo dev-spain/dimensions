@@ -1,0 +1,15 @@
+monolog:
+    handlers:
+        main:
+            type: rotating_file
+            path: '%kernel.logs_dir%/dimensions.log'
+            level: info
+            max_files: 12
+            filename_format: '{filename}-{date}'
+            date_format: 'Y-m'
+            formatter: app.log_formatter
+
+services:
+    app.log_formatter:
+        class: Monolog\Formatter\LineFormatter
+        arguments: [null, 'd-M-Y H:i:s', false, true]
